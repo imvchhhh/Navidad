@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#ffffff;
+  --crimson:#9e2a25;
+  --burgundy:#4d0808;
+  --forest:#1f4d36;
+  --forest-deep:#153826;
+  --cream:#f1ece4;
+  --ink:#2b1918;
+  --muted:#7c6865;
+  --line:#dfd5ce;
+}
+body{
+  min-height:100vh;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  text-align:center;
+  padding:48px 24px 68px;
+  overflow-x:hidden;
+  position:relative;
+}
+header,main{position:relative;z-index:2}
+
+/* Copos cayendo (puntos blanco y gris claro) */
+.snowfall{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.flake{
+  position:absolute;
+  top:-12px;
+  border-radius:50%;
+  animation:snowFall linear infinite;
+  will-change:transform;
+}
+@keyframes snowFall{
+  0%{transform:translate3d(0,-14px,0)}
+  50%{transform:translate3d(var(--drift,12px),50vh,0)}
+  100%{transform:translate3d(calc(var(--drift,12px) * -0.4),106vh,0)}
+}
+
+header{margin:0 auto 40px}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--burgundy);
+  margin-bottom:6px;
+}
+h1{
+  font:400 clamp(46px,7vw,68px)/1.02 'Pinyon Script',cursive;
+  color:var(--crimson);
+}
+.grid{
+  width:min(920px,100%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:clamp(16px,2.8vw,30px);
+  row-gap:34px;
+}
+.gift{
+  appearance:none;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  align-items:center;
+  min-width:0;
+  padding:0 4px 6px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-family:inherit;
+  text-align:center;
+  cursor:pointer;
+}
+.gift:focus-visible{outline:1px solid var(--burgundy);outline-offset:6px;border-radius:6px}
+.person{
+  font:italic 16px/1.2 'Cormorant Garamond',Georgia,serif;
+  color:var(--burgundy);
+  letter-spacing:.04em;
+}
+.cover{
+  width:min(100%,176px);
+  aspect-ratio:1/1;
+  display:block;
+  object-fit:contain;
+  background:transparent;
+  filter:drop-shadow(0 12px 12px rgba(77,8,8,.14));
+  animation:giftFloat 4.8s ease-in-out infinite;
+  transition:filter .3s,transform .3s;
+}
+.gift:nth-child(3n+2) .cover{animation-delay:-1.6s}
+.gift:nth-child(3n) .cover{animation-delay:-3.1s}
+.gift:hover .cover{
+  filter:drop-shadow(0 18px 16px rgba(77,8,8,.22));
+  transform:translateY(-2px);
+}
+@keyframes giftFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* Capa flotante editorial sin cajones */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(7px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .35s,visibility .35s;
+}
+.overlay.show{opacity:1;visibility:visible}
+.dialog{
+  position:relative;
+  width:min(380px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:24px 12px;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  transform:translateY(12px);
+  transition:transform .35s;
+}
+.show .dialog{transform:none}
+.close{
+  position:fixed;
+  top:22px;
+  right:26px;
+  font:400 28px 'Cormorant Garamond',Georgia,serif;
+  color:var(--forest);
+  border:0;
+  background:none;
+  cursor:pointer;
+  line-height:1;
+}
+.close:hover{color:var(--forest-deep)}
+
+#unlockForm{
+  display:inline-flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:8px;
+  width:min(100%,300px);
+}
+
+/* Renglón en negro sin aspecto de cajón */
+.word-field{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:1 1 auto;
+  min-width:0;
+  border:0;
+  border-bottom:1px solid #141414;
+  border-radius:0;
+  padding:2px 4px 6px;
+  background:transparent;
+  box-shadow:none;
+  transition:border-color .2s;
+}
+.word-field:focus-within{
+  border-bottom-color:var(--forest);
+}
+.snowflake{
+  flex:0 0 auto;
+  color:var(--forest);
+  font:400 15px 'Cormorant Garamond',Georgia,serif;
+  line-height:1;
+  user-select:none;
+}
+.password{
+  width:100%;
+  min-width:0;
+  border:0;
+  padding:2px 0;
+  background:transparent;
+  text-align:left;
+  font:500 16px 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:.04em;
+  color:#141414;
+  outline:none;
+  border-radius:0;
+}
+.password::placeholder{
+  font-style:italic;
+  color:#8e8886;
+}
+
+/* Botón pequeño, ceñido, redondo y en verde bosque */
+.unlock{
+  flex:0 0 auto;
+  padding:5px 12px;
+  border:1px solid var(--forest);
+  border-radius:999px;
+  background:var(--forest);
+  color:#ffffff;
+  font:500 10px/1 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.unlock:hover{
+  background:var(--forest-deep);
+  border-color:var(--forest-deep);
+}
+.error{
+  min-height:22px;
+  margin-top:13px;
+  font:italic 15px/1.3 'Cormorant Garamond',Georgia,serif;
+  color:var(--forest);
+  letter-spacing:.03em;
+}
+
+/* Vista del regalo revelado */
+.dialog-kicker{
+  font-size:11px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--burgundy);
+  margin-bottom:14px;
+}
+.reveal-image{
+  width:min(250px,80%);
+  aspect-ratio:1;
+  object-fit:contain;
+  margin:4px auto 18px;
+  display:block;
+  filter:drop-shadow(0 14px 16px rgba(77,8,8,.18));
+}
+.reveal-title{
+  font:400 42px/1.1 'Pinyon Script',cursive;
+  color:var(--crimson);
+  margin-bottom:8px;
+}
+.reveal-text{
+  font-size:17px;
+  line-height:1.58;
+  color:var(--muted);
+  white-space:pre-line;
+}
+
+[hidden]{display:none!important}
+@media(max-width:650px){
+  body{padding:36px 17px 48px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}
+  .person{font-size:14px}
+}
+@media(max-width:390px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .person{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+  .snowfall{display:none}
+}
+</style>
+</head>
+<body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+<header>
+  <p class="eyebrow">2026</p>
+  <h1>Feliz Navidad, xoxo</h1>
+</header>
+<main class="grid" id="giftGrid" aria-label="Regalos"></main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Abrir regalo">
+  <button class="close" id="closeDialog" aria-label="Cerrar">×</button>
+  <section class="dialog">
+    <div id="lockView">
+      <form id="unlockForm">
+        <label class="word-field" for="secretInput">
+          <span class="snowflake" aria-hidden="true">🗝</span>
+          <input class="password" id="secretInput" type="text" placeholder="secret word" autocomplete="off" aria-label="Palabra secreta">
+        </label>
+        <button class="unlock" type="submit">Abrir</button>
+      </form>
+      <p class="error" id="errorMessage" aria-live="polite"></p>
+    </div>
+    <div id="giftView" hidden>
+      <div class="dialog-kicker">Para ti</div>
+      <img class="reveal-image" id="revealImage" alt="">
+      <h2 class="reveal-title" id="revealTitle"></h2>
+      <p class="reveal-text" id="revealText"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+const regalos = [
+  { persona:"Donnie", palabra:"enero", portada:"img/regalo1.jpg", imagen:"img/regalo1-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Chrome", palabra:"martes", portada:"img/regalo2.jpg", imagen:"img/regalo2-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Juli", palabra:"azul", portada:"img/regalo3.jpg", imagen:"img/regalo3-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Nath", palabra:"jueves", portada:"img/regalo4.jpg", imagen:"img/regalo4-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Valzu", palabra:"marzo", portada:"img/regalo5.jpg", imagen:"img/regalo5-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Axl", palabra:"verde", portada:"img/regalo6.jpg", imagen:"img/regalo6-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"thecure", palabra:"domingo", portada:"img/regalo7.jpg", imagen:"img/regalo7-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Ali", palabra:"mayo", portada:"img/regalo8.jpg", imagen:"img/regalo8-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Rabastan & Evan", palabra:"rojo", portada:"img/regalo9.jpg", imagen:"img/regalo9-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Molly", palabra:"viernes", portada:"img/regalo10.jpg", imagen:"img/regalo10-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Frank", palabra:"agosto", portada:"img/regalo11.jpg", imagen:"img/regalo11-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." },
+  { persona:"Alice", palabra:"lila", portada:"img/regalo12.jpg", imagen:"img/regalo12-interior.jpg", titulo:"Tu regalo", texto:"Escribe aquí tu dedicatoria." }
+];
+
+const snowfall = document.getElementById('snowfall');
+const palette = [
+  'rgba(255,255,255,.92)',
+  'rgba(227,223,221,.85)',
+  'rgba(210,204,202,.72)'
+];
+for(let i = 0; i < 36; i++){
+  const flake = document.createElement('span');
+  flake.className = 'flake';
+  const size = (Math.random() * 3.2 + 2.6).toFixed(1);
+  const duration = (Math.random() * 11 + 11).toFixed(1);
+  const delay = (-Math.random() * 18).toFixed(1);
+  const drift = ((Math.random() - 0.5) * 34).toFixed(1) + 'px';
+  flake.style.width = size + 'px';
+  flake.style.height = size + 'px';
+  flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+  flake.style.background = palette[i % palette.length];
+  flake.style.boxShadow = '0 0 4px rgba(180,170,168,.28)';
+  flake.style.setProperty('--drift', drift);
+  flake.style.animationDuration = duration + 's';
+  flake.style.animationDelay = delay + 's';
+  snowfall.append(flake);
+}
+
+const grid = document.getElementById('giftGrid');
+const overlay = document.getElementById('overlay');
+const input = document.getElementById('secretInput');
+let selected = null;
+
+regalos.forEach((regalo, index) => {
+  const button = document.createElement('button');
+  button.className = 'gift';
+  button.type = 'button';
+  button.setAttribute('aria-label', `Regalo para ${regalo.persona}`);
+  const person = document.createElement('span'); person.className = 'person'; person.textContent = regalo.persona;
+  const img = document.createElement('img'); img.className = 'cover';
+  img.src = regalo.portada; img.alt = `Regalo para ${regalo.persona}`;
+  img.onerror = () => { img.style.visibility = 'hidden'; };
+  button.append(person, img);
+  button.addEventListener('click', () => openGift(index));
+  grid.append(button);
+});
+
+function openGift(index){
+  selected = regalos[index];
+  document.getElementById('lockView').hidden = false;
+  document.getElementById('giftView').hidden = true;
+  document.getElementById('errorMessage').textContent = '';
+  input.value = '';
+  overlay.classList.add('show');
+  setTimeout(() => input.focus(), 180);
+}
+
+document.getElementById('unlockForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if(!selected) return;
+  if(input.value.trim().toLocaleLowerCase("es") !== selected.palabra.toLocaleLowerCase("es")){
+    document.getElementById('errorMessage').textContent = 'qn sos.';
+    input.select(); return;
+  }
+  document.getElementById('lockView').hidden = true;
+  document.getElementById('giftView').hidden = false;
+  const image = document.getElementById('revealImage');
+  image.src = selected.imagen; image.alt = selected.titulo;
+  image.onerror = () => { image.hidden = true; };
+  image.hidden = false;
+  document.getElementById('revealTitle').textContent = selected.titulo;
+  document.getElementById('revealText').textContent = selected.texto;
+});
+function closeDialog(){overlay.classList.remove('show');selected=null}
+document.getElementById('closeDialog').addEventListener('click',closeDialog);
+overlay.addEventListener('click',event=>{if(event.target===overlay)closeDialog()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDialog()});
+</script>
+</body>
+</html>
